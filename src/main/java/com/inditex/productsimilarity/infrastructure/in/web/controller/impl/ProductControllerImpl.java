@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/*
+ * ProductControllerImpl
+ * This class implements the ProductController interface and provides the implementation for the methods defined in the interface.
+ */
 @RestController
 @AllArgsConstructor
 public class ProductControllerImpl implements ProductController {
@@ -19,6 +23,9 @@ public class ProductControllerImpl implements ProductController {
 
     @Override
     public ResponseEntity<List<ProductDetailDTO>> getSimilarProductsById(String productId) {
+        if(productId == null || productId.isEmpty()) {
+            throw new IllegalArgumentException("Product ID must not be null or empty.");
+        }
         List<ProductDetail> productDetails = getProductDetailUseCase.getProductDetails(productId);
         List<ProductDetailDTO> productDetailDTOS = productDetails.stream().map(e -> ProductDetailDTO.builder()
                 .id(e.getId())

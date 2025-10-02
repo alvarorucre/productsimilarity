@@ -11,6 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+
+/*
+ * ProductController
+ * This interface defines the methods for the ProductControllerImpl class.
+ */
 @RestController
 @RequestMapping("/product")
 public interface ProductController {

@@ -5,6 +5,10 @@ import io.swagger.v3.oas.models.info.Info;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/*
+ * OpenApiConfig
+ * This class configures the OpenAPI documentation for the application.
+ */
 @Configuration
 public class OpenApiConfig {
 
