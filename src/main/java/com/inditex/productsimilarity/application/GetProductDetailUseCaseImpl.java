@@ -21,7 +21,12 @@ public class GetProductDetailUseCaseImpl implements GetProductDetailUseCase {
 
     @Override
     public List<ProductDetail> getProductDetails(String productId) {
-        List<String> similarIds = productDetailsPort.getSimilarProducts(productId);
-        return similarIds.stream().map(productDetailsPort::getProduct).toList();
+        try{
+            List<String> similarIds = productDetailsPort.getSimilarProducts(productId);
+            return similarIds.stream().map(productDetailsPort::getProduct).toList();
+        }catch(Exception e){
+            throw new RuntimeException("Error retrieving product details", e);
+        }
+
     }
 }
