@@ -1,5 +1,6 @@
-package com.inditex.productsimilarity.application;
+package com.productsimilarity.productsimilarity.unit;
 
+import com.inditex.productsimilarity.application.GetProductDetailUseCaseImpl;
 import com.inditex.productsimilarity.domain.model.ProductDetail;
 import com.inditex.productsimilarity.domain.ports.in.GetProductDetailUseCase;
 import com.inditex.productsimilarity.domain.ports.out.ProductDetailsRepository;

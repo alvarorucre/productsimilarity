@@ -7,6 +7,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/*
+ * ProductDetailsClientAdapter
+ * This class implements the ProductDetailsRepository interface and provides the implementation for the methods defined in the interface.
+ * It is a facade for the ProductDetailsFacade using Feign.
+ */
 @Component
 @RequiredArgsConstructor
 public class ProductDetailsClientAdapter implements ProductDetailsRepository {

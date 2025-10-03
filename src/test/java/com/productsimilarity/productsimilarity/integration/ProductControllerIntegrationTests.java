@@ -3,16 +3,12 @@ package com.productsimilarity.productsimilarity.integration;
 import com.inditex.ProductsimilarityApplication;
 import com.inditex.productsimilarity.domain.model.ProductDetail;
 import com.inditex.productsimilarity.domain.ports.out.ProductDetailsRepository;
-import com.inditex.productsimilarity.infrastructure.in.web.controller.impl.ProductControllerImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
-import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -51,4 +47,6 @@ class ProductControllerIntegrationTests {
                 .andExpect(jsonPath("$[0].id").value("2"))
                 .andExpect(jsonPath("$[1].id").value("3"));
     }
+
+    
 }

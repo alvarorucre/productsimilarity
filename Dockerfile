@@ -10,4 +10,4 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=builder /app/build/libs/*.jar app.jar
 EXPOSE 5000
-ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=5000"]
+ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=5000", "--server.address=0.0.0.0"]

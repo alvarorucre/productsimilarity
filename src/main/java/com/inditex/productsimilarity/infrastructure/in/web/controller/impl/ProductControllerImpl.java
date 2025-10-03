@@ -27,7 +27,9 @@ public class ProductControllerImpl implements ProductController {
             throw new IllegalArgumentException("Product ID must not be null or empty.");
         }
         List<ProductDetail> productDetails = getProductDetailUseCase.getProductDetails(productId);
-        List<ProductDetailDTO> productDetailDTOS = productDetails.stream().map(e -> ProductDetailDTO.builder()
+        List<ProductDetailDTO> productDetailDTOS = productDetails.stream()
+                .distinct()
+                .map(e -> ProductDetailDTO.builder()
                 .id(e.getId())
                 .name(e.getName())
                 .price(e.getPrice())
